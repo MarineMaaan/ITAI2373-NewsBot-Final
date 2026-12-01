@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Conversational Interface | NewsBot 2.0{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Conversational Intelligence Interface</h2>
+  <p class="muted">Ask natural language questions to filter articles, explore topics, inspect sentiment trends, or export reports. Follow-up context is preserved across turns.</p>
+  <label class="muted" for="interestsInput">Optional personalized interests (comma-separated):</label>
+  <input id="interestsInput" type="text" placeholder="e.g., tech, ai, business" style="margin:0.4rem 0 0.9rem 0;" />
+
+  <div id="chatLog" class="chat-log">
+    <div class="chat-msg chat-bot">NewsBot 2.0: Ask me about news categories, sentiment trends, discovered topics, or entities.</div>
+  </div>
+
+  <input id="chatInput" type="text" placeholder="Try: Show me positive tech news from this week" onkeydown="if(event.key==='Enter'){submitChatQuery();}" />
+  <button type="button" onclick="submitChatQuery()">Send Query</button>
+</section>
+
+<section class="card">
+  <h3>Quick Prompts</h3>
+  {% for s in suggestions %}
+  <button type="button" class="btn-secondary" onclick="submitChatQuery('{{ s }}')">{{ s }}</button>
+  {% endfor %}
+</section>
+{% endblock %}

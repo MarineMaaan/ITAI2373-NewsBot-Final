@@ -1,0 +1,49 @@
+# Core numerical, tabular, and machine learning stack
+numpy>=1.26,<3
+pandas>=2.2,<3
+scipy>=1.13,<2
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+
+# Core NLP, linguistic parsing, and sentiment
+spacy>=3.8,<3.9
+nltk>=3.9,<4
+
+# Topic modeling and interactive visualization
+gensim>=4.3,<5
+pyLDAvis>=3.4,<4
+matplotlib>=3.9,<4
+seaborn>=0.13,<0.14
+plotly>=5.24,<7
+wordcloud>=1.9,<2
+networkx>=3.2,<4
+pillow>=10.0,<14
+
+# Language models, transformers, and semantic embeddings
+torch>=2.4,<3
+transformers>=4.45,<6
+sentence-transformers>=3.0,<4
+accelerate>=0.34,<2
+
+# Multilingual detection and translation
+langdetect>=1.0.9,<2
+deep-translator>=1.11,<2
+sentencepiece>=0.2,<1
+
+# Web application interfaces and deployment
+Flask>=3.0,<4
+Werkzeug>=3.0,<4
+streamlit>=1.38,<2
+gradio>=5,<7
+gunicorn>=22,<24
+feedparser>=6.0,<7
+
+# Notebooks, reporting, and testing
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+ipykernel>=6.29,<8
+python-docx>=1.1,<2
+python-pptx>=1.0,<2
+pymupdf>=1.24,<2
+reportlab>=4.2,<6
+pytest>=8.0,<9

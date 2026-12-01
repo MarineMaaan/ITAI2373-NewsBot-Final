@@ -1,0 +1,8 @@
+# Copy this file to config/api_keys.txt (which is gitignored) or set environment variables.
+# Never commit real API keys or tokens to version control.
+
+OPENAI_API_KEY=your-openai-api-key-here
+HUGGINGFACE_TOKEN=your-huggingface-token-here
+DEEPL_API_KEY=your-deepl-api-key-here
+NEWSAPI_KEY=your-newsapi-key-here
+FLASK_SECRET_KEY=your-flask-session-secret-here

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Article Analysis | NewsBot 2.0{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Single Article Deep Analysis</h2>
+  <p class="muted">Detects language, translates non-English input, predicts primary/sub-category with review flag, scores sentiment and emotions, extracts entities/relations, infers LDA/NMF topics, summarizes, and runs bias/fact-check audits.</p>
+  <textarea id="articleInput" rows="8" placeholder="Paste any news article here...">A leading software company unveiled a new AI processor today that reduces cloud data center power use by 30 percent. Engineers at the firm confirmed strong benchmark gains across enterprise workloads.</textarea>
+  <div>
+    <button type="button" onclick="submitArticleAnalysis()">Run Full Analysis</button>
+    <button type="button" class="btn-secondary" onclick="setExampleArticle('El informe analiza empresa acciones mercado beneficios en el sector financiero.')">Load Spanish Sample</button>
+    <button type="button" class="btn-secondary" onclick="setExampleArticle('The football club won the championship final after its striker scored two late goals at the national stadium.')">Load Sport Sample</button>
+  </div>
+  <p id="analyzeStatus" class="muted" style="margin-top:0.75rem;"></p>
+</section>
+
+<section class="card">
+  <h3>Structured Output</h3>
+  <pre id="analyzeResult">Submit an article above to inspect JSON results.</pre>
+</section>
+{% endblock %}

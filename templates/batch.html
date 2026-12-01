@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Batch Processing | NewsBot 2.0{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Batch Article Processing</h2>
+  <p class="muted">Enter multiple articles separated by a blank line or <code>---</code> to classify, score sentiment, summarize, and generate macro corpus insights.</p>
+  <textarea id="batchInput" rows="10">A semiconductor manufacturer reported record quarterly profits driven by enterprise server demand and cloud computing contracts.
+---
+The national football squad secured a decisive victory in the tournament semifinal after two second-half goals.
+---
+Parliament debated updated cybersecurity rules requiring critical infrastructure operators to disclose breaches within 48 hours.</textarea>
+  <button type="button" onclick="submitBatchAnalysis()">Process Batch</button>
+</section>
+
+<section class="card">
+  <h3>Generated Corpus Insights</h3>
+  <ul id="batchInsights"><li class="muted">Run batch processing to view aggregate findings.</li></ul>
+</section>
+
+<section class="card">
+  <h3>Per-Article Batch Results</h3>
+  <pre id="batchResult">Results will appear here.</pre>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | NewsBot 2.0{% endblock %}
+{% block content %}
+<section class="grid">
+  <div class="card">
+    <h3>Active Modules</h3>
+    <div class="kpi">4 Core + 8 Research</div>
+    <p class="muted">Classification, LDA/NMF Topics, Summarization, Multilingual, Conversational AI, Bias &amp; Fact Check</p>
+  </div>
+  <div class="card">
+    <h3>Supported Categories</h3>
+    <div class="kpi">{{ categories|length }}</div>
+    <p class="muted">{{ categories|join(", ")|title }}</p>
+  </div>
+  <div class="card">
+    <h3>Indexed Sample Corpus</h3>
+    <div class="kpi">{{ sample_count }}</div>
+    <p class="muted">Ready for conversational queries and topic discovery</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>System Capabilities Overview</h2>
+  <p>NewsBot Intelligence System 2.0 unifies supervised topic classification, LDA/NMF content discovery, extractive/transformer summarization, multilingual translation, conversational querying, and research extensions (bias detection, claim cross-referencing, few-shot learning, trend prediction).</p>
+  <a class="btn" href="{{ url_for('article_page') }}">Analyze an Article</a>
+  <a class="btn btn-secondary" href="{{ url_for('query_page') }}">Open Conversational Desk</a>
+  <a class="btn btn-secondary" href="{{ url_for('visualizations_page') }}">Explore Visualizations</a>
+</section>
+
+<section class="card">
+  <h3>Active Topic Clusters</h3>
+  <table>
+    <thead>
+      <tr><th>Topic</th><th>Prevalence</th><th>Top Terms</th></tr>
+    </thead>
+    <tbody>
+      {% for t in topics %}
+      <tr>
+        <td>Topic {{ t.topic_id }}</td>
+        <td>{{ "%.1f"|format(t.prevalence * 100) }}%</td>
+        <td>{% for w in t.top_words[:5] %}<span class="badge">{{ w.word }}</span> {% endfor %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% if recent_history %}
+<section class="card">
+  <h3>Recent Session Analyses</h3>
+  <ul>
+    {% for item in recent_history %}
+    <li><strong>{{ item.category|title }}</strong> ({{ item.sentiment }}) &mdash; {{ item.snippet }}...</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

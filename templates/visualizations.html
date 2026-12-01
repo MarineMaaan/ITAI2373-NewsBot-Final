@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Visualizations | NewsBot 2.0{% endblock %}
+{% block head %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Interactive Topic &amp; Sentiment Visualizations</h2>
+  <p class="muted">Live Plotly charts rendered from the active TopicModeler and corpus sentiment index.</p>
+  <div id="topicChart" style="height:360px;"></div>
+</section>
+
+<section class="card">
+  <h3>Corpus Sentiment Distribution by Category</h3>
+  <div id="sentimentChart" style="height:340px;"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const topicsData = {{ topics_json|safe }};
+const corpusData = {{ corpus_json|safe }};
+
+if (typeof Plotly !== "undefined") {
+  Plotly.newPlot("topicChart", [{
+    type: "bar",
+    orientation: "h",
+    x: topicsData.map(t => t.prevalence),
+    y: topicsData.map(t => t.label),
+    marker: { color: "#38bdf8" }
+  }], {
+    paper_bgcolor: "#1e293b",
+    plot_bgcolor: "#0f172a",
+    font: { color: "#f1f5f9" },
+    title: "Discovered LDA Topic Prevalence",
+    margin: { l: 220, r: 25, t: 45, b: 40 }
+  });
+
+  Plotly.newPlot("sentimentChart", [{
+    type: "bar",
+    x: corpusData.map(c => c.category.toUpperCase()),
+    y: corpusData.map(c => c.sentiment),
+    marker: {
+      color: corpusData.map(c => c.sentiment >= 0 ? "#34d399" : "#f87171")
+    }
+  }], {
+    paper_bgcolor: "#1e293b",
+    plot_bgcolor: "#0f172a",
+    font: { color: "#f1f5f9" },
+    title: "Sentiment Polarity Across Indexed Categories",
+    yaxis: { title: "Compound Score", range: [-1, 1] }
+  });
+}
+</script>
+{% endblock %}

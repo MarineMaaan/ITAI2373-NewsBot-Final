@@ -1,0 +1,42 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets and local credentials
+.env
+config/api_keys.txt
+kaggle.json
+*.key
+*.pem
+
+# Raw copyrighted datasets and heavy runtime artifacts
+data/raw/*.csv
+data/raw/*.json
+data/raw/*.parquet
+data/processed/*.csv
+data/processed/*.parquet
+data/models/*.joblib
+data/models/*.pkl
+data/models/*.pt
+data/models/*.bin
+data/models/custom_ner/
+data/models/transformer_classifier/
+!data/*/README.md
+!data/*/.gitkeep
+
+# Local assignment PDFs, untouched starter notebook & temporary QA intermediates
+Final Project_ NewsBot Intelligence System 2.0.pdf
+ITAI 2373 - Final Project_ NewsBot Intelligence System 2.pdf
+NewsBot2_Student_Guidance_Notebook.ipynb
+reports/sources/
+.qa/
+*.log
+*.zip
